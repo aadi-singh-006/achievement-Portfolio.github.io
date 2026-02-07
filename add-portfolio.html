@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Portfolio — My Portfolio</title>
+  <link rel="stylesheet" href="theme.css">       <!-- shared theme -->
+  <link rel="stylesheet" href="add-portfolio.css"> <!-- page CSS -->
+</head>
+<body class="page-dark">
+
+  <div class="video-wrap">
+  <video autoplay muted loop playsinline id="portfolioVideo">
+    <source src="video/ap.mp4" type="video/mp4">
+  </video>
+</div>
+
+  <!-- TEMPLATE PREVIEW MODAL -->
+  <div id="templateModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    
+    <h2 id="modalTitle">Template Title</h2>
+    <div id="modalImage" class="modal-preview"></div>
+    <p id="modalDesc" class="modal-desc"></p>
+  </div>
+  </div>
+
+  <header class="site-topbar">
+    <a class="logo" href="index.html">ShowCaseX</a>
+    <nav class="topnav">
+      <div class="logo animated-logo">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      
+      </div>
+    </nav>
+  </header>
+
+  <main class="add-wrap container" id="app">
+
+    <!-- Stepper -->
+    <div class="stepper" aria-hidden="false">
+      <div class="steps">
+        <div class="step" data-step="1"><div class="circle">1</div><div class="label">Explore</div></div>
+        <div class="step" data-step="2"><div class="circle">2</div><div class="label">Select template</div></div>
+        <div class="step" data-step="3"><div class="circle">3</div><div class="label">Add skills</div></div>
+        <div class="step" data-step="4"><div class="circle">4</div><div class="label">Update profile</div></div>
+        <div class="step" data-step="5"><div class="circle">5</div><div class="label">Upload</div></div>
+        <div class="step" data-step="6"><div class="circle">6</div><div class="label">Submit details</div></div>
+      </div>
+      <div class="step-progress"><div class="step-progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <!-- Multi-step form container -->
+    <div class="form-card" id="multiForm">
+
+      <!-- Step 1: Explore -->
+      <section class="form-step" data-step="1">
+        <h2>Explore</h2>
+        <p class="sub">Lets begin with our website - Explore more</p>
+        <!-- --- REPLACE the three option cards with this single continue card --- -->
+<div class="continue-wrap">
+  <div class="continue-card" id="continueCard" role="button" tabindex="0" aria-label="Continue to next step">
+    <div class="continue-text">Let's continue</div>
+    <div class="continue-sub">Proceed to Select template</div>
+  </div>
+</div>
+      </section>
+
+      <!-- Step 2: Select template -->
+      <section class="form-step" data-step="2">
+
+        
+        <h2>Select template</h2>
+        <p class="sub">Pick a template for your portfolio layout.</p>
+        <div class="template-select-grid">
+
+        <!-- STEP 2: Template Selection + Live Preview -->
+<div class="template-select-grid">
+
+  <!-- CARD: Clean -->
+  <div class="template-card" data-template="clean" role="button" tabindex="0">
+    <img src="image/clean.jpeg" class="template-img">
+    <h3>Clean Template</h3>
+    <p>Simple & modern — focuses on name, short intro and projects.</p>
+    <button class="template-btn select-btn" data-template="clean">Select</button>
+    <button class="template-btn preview-btn" data-template="clean">Preview</button>
+  </div>
+
+  <!-- CARD: Creative -->
+  <div class="template-card" data-template="creative" role="button" tabindex="0">
+    <img src="image/creative.jpeg" class="template-img">
+    <h3>Creative Template</h3>
+    <p>Colorful layout, big hero, image-first presentation.</p>
+    <button class="template-btn select-btn" data-template="creative">Select</button>
+    <button class="template-btn preview-btn" data-template="creative">Preview</button>
+  </div>
+
+  <!-- CARD: Minimal -->
+  <div class="template-card" data-template="minimal" role="button" tabindex="0">
+    <img src="image/minimal.jpeg" class="template-img">
+    <h3>Minimal Template</h3>
+    <p>Minimal, tidy, great for CV-style portfolios.</p>
+    <button class="template-btn select-btn" data-template="minimal">Select</button>
+    <button class="template-btn preview-btn" data-template="minimal">Preview</button>
+  </div>
+
+</div>
+
+<!-- LIVE PREVIEW AREA (hidden by default, toggled by JS) -->
+<div id="templatePreviewModal" class="modal-overlay" aria-hidden="true">
+  <div class="modal-box preview-box">
+    <button class="modal-close" id="previewClose">✕</button>
+    <div id="templatePreviewContent"></div>
+    <div class="preview-actions">
+      <button id="useTemplate" class="btn btn-gradient">Use this template</button>
+    </div>
+  </div>
+</div>
+
+  
+
+  
+  
+
+</div>
+      </section>
+
+      <section class="form-step" data-step="3">
+  <h2>Add skills</h2>
+  <p class="sub">Add skills with an icon and level. You can add/remove dynamically.</p>
+
+  <!-- Dynamic Skill List -->
+  <div id="skillsList"></div>
+
+  <!-- Add Skill Button -->
+  <button id="addSkillBtn" class="add-skill-btn">+ Add Skill</button>
+</section>
+
+ 
+ 
+
+      <!-- Step 4: Update profile -->
+      <section class="form-step" data-step="4">
+  <div class="profile-enhance">
+
+    <!-- header -->
+    <div class="profile-header">
+      <div class="header-left">
+        <div class="badge">Profile</div>
+        <h2 class="profile-title">Update your profile</h2>
+        <p class="profile-sub">Make your portfolio stand out — add clean contact details.</p>
+      </div>
+
+      <!-- avatar upload -->
+      
+    </div>
+
+    <!-- colorful divider -->
+    <div class="accent-row">
+      <div class="accent left"></div>
+      <div class="accent right"></div>
+    </div>
+
+    <!-- form grid -->
+    <div class="profile-grid">
+      <div class="field">
+        <label for="email" class="f-label">Email Address</label>
+        <input id="email" type="email" placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="phone" class="f-label">Phone Number</label>
+        <input id="phone" type="text" placeholder="+(XX) XXX-XXX-XXX">
+      </div>
+
+      <div class="field full">
+        <label for="fullname" class="f-label">Full name</label>
+        <input id="fullname" type="text" placeholder="First Last">
+      </div>
+
+      <div class="field">
+        <label for="grad" class="f-label">Graduation date</label>
+        <input id="grad" type="date">
+      </div>
+
+      <div class="field">
+        <label for="univ" class="f-label">University</label>
+        <input id="univ" type="text" placeholder="Your University">
+      </div>
+    </div>
+
+    
+    
+
+  </div>
+</section>
+
+      <!-- Step 5: Upload -->
+      <section class="form-step" data-step="5">
+        <h2>Upload</h2>
+        <p class="sub">Add certificates or an image for your portfolio (max 5 files).</p>
+        <div class="upload-area" id="uploadArea">
+          <input id="fileInput" type="file" accept="image/*,application/pdf" multiple>
+          <div class="upload-hint">Click or drop files here</div>
+          <div id="previews" class="previews"></div>
+        </div>
+      </section>
+
+      <!-- Step 6: Submit details -->
+      <section class="form-step" data-step="6">
+        <h2>Submit details</h2>
+        <p class="sub">Review and submit your portfolio.</p>
+        <div class="review">
+          <p><strong>Type:</strong> <span id="reviewType"></span></p>
+<p><strong>Template:</strong> <span id="reviewTemplate"></span></p>
+<p><strong>Skills:</strong> <span id="reviewSkills"></span></p>
+<p><strong>Name:</strong> <span id="reviewName"></span></p>
+<p><strong>Email:</strong> <span id="reviewEmail"></span></p>
+<p><strong>Files:</strong> <span id="reviewFiles"></span></p>
+        </div>
+      </section>
+
+      <div class="steps-container">
+    <!-- step circles -->
+</div>
+
+<div class="form-container">
+    <!-- white form sections -->
+</div>
+
+ 
+
+
+<!-- NEW separate button bar -->
+<div class="form-actions">
+  <!-- keep classes for styling but add the IDs the script expects -->
+  <button id="prevBtn" class="btn prev-btn" type="button">Previous</button>
+  <button id="nextBtn" class="btn next-btn" type="button">Next</button>
+</div>
+      
+
+    </div>
+
+  </main>
+
+  <script src="add-portfolio.js"></script>
+</body>
+</html>

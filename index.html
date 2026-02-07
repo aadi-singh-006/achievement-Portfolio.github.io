@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home — My Portfolio</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+  
+
+  <header class="site-topbar">
+    <div class="logo animated-logo"><a href="index.html">ShowCaseX</a></div>
+    <nav>
+      <div class="logo animated-logo">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero-wrap">
+    <div class="video-bg">
+        <video autoplay muted loop playsinline id="bg-video">
+          <source src="video/home.mp4" type="video/mp4">
+        </video>
+      </div>
+    <!-- LIVE ANIMATED BACKGROUND -->
+    <div class="live-bg">
+        <div class="blob"></div>
+        <div class="blob2"></div>
+    </div>
+    <div class="hero-content container">
+      <h1>Hello, <span class="hero-name">A Student</span></h1>
+      <p class="hero-sub">Welcome — explore my achievements, projects and skills.</p>
+      <div class="hero-buttons">
+        <a class="btn" href="portfolio.html">View Portfolio</a>
+        <a class="btn" href="add-portfolio.html">Add Portfolio</a>
+      </div>
+    </div>
+
+    <!-- floating shapes (Home has floats) -->
+    <div class="float-shape s1" aria-hidden="true"></div>
+    <div class="float-shape s2" aria-hidden="true"></div>
+    <div class="float-shape s3" aria-hidden="true"></div>
+  </main>
+
+  <section class="about-section">
+    <div class="container">
+      <h2>About</h2>
+      <p>I am a student passionate about learning and building things. This portfolio highlights awards, projects and certificates.</p>
+    </div>
+  </section>
+
+  <section class="section features">
+    <div class="container cards cols-3">
+      <article class="card"><h3>🎓 Achievements</h3><p class="small">Academic awards and certificates.</p></article>
+      <article class="card"><h3>💡 Projects</h3><p class="small">School and self-built projects with short descriptions.</p></article>
+      <article class="card"><h3>📬 Contact</h3><p class="small">Reach out via the contact form on the portfolio page.</p></article>
+    </div>
+  </section>
+
+  <footer class="site-footer"><div class="container"></div></footer>
+
+<script>
+/* populate hero name + small floating mouse-parallax (soft) */
+(function(){
+  const nameKey='portfolio_user_name';
+  const emailKey='portfolio_user_email';
+  const stored = localStorage.getItem(nameKey);
+  const heroName = document.querySelector('.hero-name');
+  if(heroName){
+    if(stored && stored.trim()) heroName.textContent = stored;
+    else {
+      const em = localStorage.getItem(emailKey);
+      heroName.textContent = em ? em.split('@')[0] : 'A Student';
+    }
+  }
+
+  const wrap = document.querySelector('.hero-wrap');
+  const shapes = document.querySelectorAll('.float-shape');
+  if(wrap && shapes.length){
+    wrap.addEventListener('mousemove', e=>{
+      const rect = wrap.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const dx = (e.clientX - cx) / rect.width;
+      const dy = (e.clientY - cy) / rect.height;
+      shapes.forEach((el,i)=>{
+        const depth = (i+1)*6;
+        el.style.transform = `translate3d(${dx*depth}px, ${dy*depth}px, 0) rotate(${dx*depth}deg)`;
+      });
+    });
+    wrap.addEventListener('mouseleave', ()=> shapes.forEach(el=> el.style.transform=''));
+  }
+})();
+</script>
+
+</body>
+</html>

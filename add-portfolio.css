@@ -1,0 +1,1090 @@
+/* Page wrapper */
+.add-wrap {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+  color: #fff;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+/* Form Card */
+.form-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 30px;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 50px;
+}
+
+.form-card h2 {
+  font-size: 26px;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.form-card .sub {
+  font-size: 14px;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+/* Grid Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field.full {
+  grid-column: span 2;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* Radio buttons */
+.radio-row {
+  display: flex;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.radio-row label {
+  font-size: 14px;
+}
+
+/* Upload box */
+.upload-box {
+  height: 120px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.10);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #eee;
+  border: 1px dashed rgba(255,255,255,0.3);
+  cursor: pointer;
+}
+
+/* Submit Button */
+.submit-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: #a18cff;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Footer */
+.next-steps {
+  margin-top: 40px;
+}
+
+.next-steps h3 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.footer-cols {
+  display: flex;
+  justify-content: space-between;
+  color: #ccc;
+  font-size: 15px;
+}
+
+/* add-portfolio.css — mixed theme (light card on dark bg) */
+.add-wrap { padding: 36px 20px 80px; }
+.stepper { margin-bottom: 22px; }
+.steps { display:flex; gap:18px; align-items:center; justify-content:space-between; }
+.step { text-align:center; flex:1; min-width:90px; }
+.step .circle {
+  width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.06);
+  display:inline-flex; align-items:center; justify-content:center; color:var(--muted); font-weight:700;
+  margin-bottom:8px;
+}
+.step.active .circle, .step.complete .circle {
+  background: linear-gradient(180deg,var(--accent), #1ea7ff);
+  color:#001;
+  box-shadow:0 8px 24px rgba(77,168,255,0.12);
+}
+.step .label { font-size:13px; color:var(--muted) }
+
+/* progress bar */
+.step-progress { height:6px; background:rgba(255,255,255,0.03); margin-top:12px; border-radius:6px; overflow:hidden; }
+.step-progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--accent), #3fc0ff); transition:width .45s ease; }
+
+/* card */
+.form-card { background: #fff; color:#111; border-radius:14px; padding:26px; box-shadow: 0 20px 60px rgba(2,6,23,0.5); border:1px solid rgba(0,0,0,0.06); }
+.form-card h2 { margin:0 0 6px; font-size:20px; }
+.form-card .sub { margin:0 0 16px; color:#555 }
+
+/* explore / templates */
+.explore-cards { display:flex; gap:14px; margin-top:8px; }
+.tile { flex:1; border-radius:12px; overflow:hidden; background:#fafafa; border:1px solid rgba(0,0,0,0.06); cursor:pointer; position:relative; }
+.tile input { display:none; }
+.tile-inner { padding:14px; }
+.tile strong { display:block; margin-bottom:6px; }
+.tile input:checked + .tile-inner { outline:3px solid rgba(77,168,255,0.16); box-shadow:0 12px 40px rgba(77,168,255,0.06) }
+
+/* templates */
+.template-list { display:flex; gap:12px; margin-top:12px; }
+.template { flex:1; cursor:pointer; }
+.template .preview { padding:22px; background:#f6f8fc; border-radius:10px; text-align:center }
+
+/* skills */
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px; }
+.skill-input { padding:10px; border-radius:8px; border:1px solid #ddd; width:100%; }
+
+/* form grid */
+.form-grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.field { display:flex; flex-direction:column; gap:8px; }
+.field.full { grid-column: span 2; }
+
+/* upload area */
+.upload-area { border-radius:12px; border:1px dashed rgba(0,0,0,0.08); padding:18px; background:linear-gradient(180deg,#fafafa,#fff); text-align:center; cursor:pointer; position:relative; }
+.upload-area input[type="file"]{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.previews { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+.preview-thumb { width:80px; height:80px; border-radius:8px; object-fit:cover; border:1px solid rgba(0,0,0,0.06); }
+
+/* review */
+.review { margin-top:12px; display:flex; flex-direction:column; gap:6px; color:#333 }
+
+/* actions */
+.form-actions { display:flex; justify-content:space-between; gap:12px; margin-top:18px; }
+.btn.ghost { background:transparent; border:1px solid rgba(0,0,0,0.08); padding:10px 14px; border-radius:10px }
+.btn.primary { padding:10px 16px; background:var(--accent); color:#001; border-radius:10px; font-weight:700 }
+
+/* responsive */
+@media (max-width:880px){
+  .steps { gap:8px }
+  .explore-cards { flex-direction:column }
+  .template-list { flex-direction:column }
+  .skills-grid { grid-template-columns:repeat(2,1fr) }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- TEMPLATE PREVIEW MODAL ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 999;
+  backdrop-filter: blur(4px);
+}
+
+.modal-box {
+  background: #fff;
+  color: #111;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 20px 60px rgba(2, 6, 23, 0.45);
+  animation: modalIn .28s ease;
+}
+
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  float: right;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-preview {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin: 14px 0;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: #444;
+}
+/* ----------- TEMPLATE SELECT GRID (NEW DESIGN) ----------- */
+
+.template-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.template-card {
+  background: #1d1d1f;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.template-img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.template-card h3 {
+  color: #fff;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.template-card p {
+  color: #cfcfcf;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.template-btn {
+  margin-top: auto;
+  background: #a020f0;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.template-btn:hover {
+  background: #8b00dd;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .template-select-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- NEW SKILL CARD DESIGN ---------- */
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.skill-card {
+  background: #ffffff;  /* bright modern card */
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+}
+
+.skill-input {
+  width: 100%;
+  background: #ffffff;              /* FULL WHITE */
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #111;
+  transition: 0.2s ease;
+}
+
+.skill-input::placeholder {
+  color: #999;
+}
+
+/* Focus effect */
+.skill-input:focus {
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 3px rgba(77,163,255,0.25);
+  outline: none;
+  background: #fff;
+}
+
+.level-select {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: #444;
+}
+
+.level-select input {
+  margin-right: 4px;
+}
+
+/* Mobile responsive */
+@media (max-width: 800px){
+  .skills-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ----------- SKILL CARD WITH ICONS & REMOVE BUTTON ----------- */
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  background: rgba(30, 100, 255, 0.10); /* Blue tinted glass */
+  border: 1px solid rgba(30, 100, 255, 0.30);
+  padding: 18px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(30, 100, 255, 0.25);
+  transition: 0.25s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 45px rgba(30, 100, 255, 0.40);
+}
+
+.skill-icon {
+  font-size: 28px;
+  width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(30, 100, 255, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.skill-input:focus {
+  border-color: #1e64ff;
+  box-shadow: 0 0 0 3px rgba(30, 100, 255, 0.25);
+  background: white;
+  outline: none;
+}
+
+.skill-icon {
+  font-size: 26px;
+  width: 40px;
+}
+
+.skill-input-box {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.skill-input-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+.remove-skill {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.level-select {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Add Skill Button */
+.add-skill-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 16px;
+  border: none;
+  background: #4d8bff;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Auto-suggest Dropdown */
+
+.suggest-box {
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  border: 1px solid rgba(30, 100, 255, 0.25);
+  margin-top: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  box-shadow: 0 8px 22px rgba(30, 100, 255, 0.20);
+}
+
+.suggest-item {
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.suggest-item:hover {
+  background: rgba(30, 100, 255, 0.10);
+}
+
+.remove-skill {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.remove-skill:hover {
+  background: #e22a2a;
+}
+
+/* --- OVERRIDE OLD INPUT STYLE WITH BLUE GLASS VERSION --- */
+
+.skill-input-box input.skill-input,
+.skill-item .skill-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(30, 100, 255, 0.35);
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.skill-input-box input.skill-input:focus,
+.skill-item .skill-input:focus {
+  border-color: #1e64ff;
+  box-shadow: 0 0 0 3px rgba(30, 100, 255, 0.25);
+  background: white;
+  outline: none;
+}
+
+/* ===== STEP 4 — UPDATE PROFILE UI ENHANCEMENT ===== */
+
+/* Step 4 container */
+.form-step[data-step="4"] {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: 0.3s ease;
+}
+
+/* Labels */
+.form-step[data-step="4"] label {
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+
+
+/* Placeholder visibility */
+.form-step[data-step="4"] input::placeholder {
+  color: #7a7a7a;
+}
+
+/* Focus effect */
+.form-step[data-step="4"] input:focus {
+  border-color: #1e64ff;
+  box-shadow: 0 0 0 4px rgba(30, 100, 255, 0.25);
+  outline: none;
+  background: white;
+}
+
+/* Radio section (Skill Level) */
+.form-step[data-step="4"] .radio-row {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.form-step[data-step="4"] .radio-row label {
+  margin-right: 20px;
+}
+
+/* Hover effect on entire card */
+.form-step[data-step="4"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 45px rgba(0,0,0,0.28);
+}
+
+/* Buttons inside step 4 */
+.form-step[data-step="4"] .btn {
+  padding: 12px 26px;
+  font-size: 16px;
+  border-radius: 10px;
+  transition: 0.25s;
+}
+
+/* Next button styling */
+.form-step[data-step="4"] .btn-next {
+  background: #1e64ff;
+  color: white;
+  border: none;
+}
+
+.form-step[data-step="4"] .btn-next:hover {
+  background: #0c53e6;
+  box-shadow: 0 6px 18px rgba(30, 100, 255, 0.4);
+}
+
+/* Previous button */
+.form-step[data-step="4"] .btn-prev {
+  background: #f1f1f1;
+  border: 1px solid #ccc;
+}
+
+.form-step[data-step="4"] .btn-prev:hover {
+  background: #e8e8e8;
+}
+
+/* ================= Step 4: Colorful Profile UI ================= */
+
+.form-step[data-step="4"] { 
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.95));
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  transition: transform .25s ease, box-shadow .25s ease;
+  overflow: visible;
+}
+
+/* Header */
+.profile-header {
+  display:flex;
+  gap:20px;
+  align-items:center;
+  justify-content:space-between;
+}
+.header-left { max-width: 70%; }
+.badge {
+  display:inline-block;
+  background: linear-gradient(90deg,#6fb1ff,#7be7ff);
+  color:#002;
+  padding:6px 12px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:13px;
+  box-shadow: 0 6px 20px rgba(30,120,255,0.12);
+}
+.profile-title {
+  margin:10px 0 4px;
+  font-size:22px;
+  color:#0b254b;
+}
+.profile-sub {
+  margin:0;
+  color:#556;
+}
+
+/* Avatar */
+.avatar-col { text-align:center; }
+.avatar-wrapper { position:relative; display:inline-block; }
+.avatar-wrapper img {
+  width:110px; height:110px; object-fit:cover;
+  border-radius:16px;
+  border: 6px solid rgba(30,100,255,0.12);
+  box-shadow: 0 12px 30px rgba(30,100,255,0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.avatar-wrapper input[type="file"]{
+  position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; border-radius:16px;
+}
+.avatar-wrapper:hover img { transform: translateY(-4px) scale(1.02); }
+.icon-ghost{
+  position:absolute; right:-10px; top:-10px; background:#ff5b5b; color:#fff; border:none;
+  width:34px; height:34px; border-radius:8px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Accent row (decorative) */
+.accent-row { display:flex; gap:12px; margin:18px 0 10px; align-items:center; }
+.accent { height:6px; border-radius:6px; flex:1; }
+.accent.left { background: linear-gradient(90deg,#83c0ff,#6fb1ff); box-shadow:0 6px 22px rgba(107,167,255,0.12); }
+.accent.right { background: linear-gradient(90deg,#b2ffe6,#8be6ff); box-shadow:0 6px 22px rgba(139,230,255,0.08); }
+
+/* Grid */
+.profile-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px;
+}
+
+/* Fields */
+.field { display:flex; flex-direction:column; gap:8px; }
+.field.full { grid-column: span 2; }
+
+.f-label { color:#446; font-weight:600; font-size:13px; }
+
+/* Inputs */
+
+
+/* placeholder */
+.form-step[data-step="4"] input::placeholder { color:#9bb3d9; }
+
+/* focus */
+.form-step[data-step="4"] input:focus {
+  border-color: #1e64ff;
+  box-shadow: 0 10px 30px rgba(30,100,255,0.12);
+  outline:none;
+  transform: translateY(-2px);
+}
+
+/* actions row (colored) */
+.form-actions.colored { display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:14px; }
+
+/* buttons */
+.btn { padding:10px 18px; border-radius:10px; cursor:pointer; font-weight:700; border:none; }
+.btn-ghost { background:#fff; color:#333; border:1px solid rgba(0,0,0,0.06); box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+.btn-gradient {
+  background: linear-gradient(90deg,#4ea3ff,#1e64ff);
+  color:#fff;
+  box-shadow: 0 18px 50px rgba(30,100,255,0.18);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-gradient:hover { transform: translateY(-4px); box-shadow: 0 28px 80px rgba(30,100,255,0.24); }
+.btn-prev { padding:12px 16px; border-radius:12px; }
+
+/* responsive */
+@media (max-width:880px){
+  .profile-header { flex-direction:column; align-items:flex-start; gap:12px; }
+  .avatar-col { align-self:flex-start; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .accent-row { display:none; }
+}
+
+/* ===== STEP 4 PREMIUM WHITE INPUTS (MATCH STEP 3) ===== */
+
+.form-step[data-step="4"] input[type="text"],
+.form-step[data-step="4"] input[type="email"],
+.form-step[data-step="4"] input[type="date"] {
+  width: 100%;
+  padding: 14px 16px;
+  background: #ffffff; /* PURE WHITE */
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  font-size: 15px;
+  color: #1a1a1a;
+  box-shadow:
+      0 2px 4px rgba(0,0,0,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+
+/* Placeholder */
+.form-step[data-step="4"] input::placeholder {
+  color: #9aa4b1;
+}
+
+/* Focus glow — same as Step 3 */
+.form-step[data-step="4"] input:focus {
+  border-color: #1e64ff;
+  box-shadow:
+      0 0 0 3px rgba(30, 100, 255, .25),
+      0 3px 10px rgba(30, 100, 255, .20);
+  outline: none;
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* FINAL OVERRIDE — FORCE STEP 4 INPUT STYLE */
+.form-step[data-step="4"] .field input {
+  background: #ffffff !important;
+  color: #111 !important;
+  border: 1px solid rgba(0,0,0,0.15) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  box-shadow:
+      0 2px 4px rgba(0,0,0,0.04),
+      inset 0 1px 0 rgba(255,255,255,0.5) !important;
+}
+
+.form-step[data-step="4"] .field input:focus {
+  border-color: #1e64ff !important;
+  box-shadow:
+      0 0 0 3px rgba(30, 100, 255, .25),
+      0 3px 10px rgba(30, 100, 255, .20) !important;
+  background: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ============================
+   STEP 4 INPUT BEAUTY FIX
+   ============================*/
+.form-step[data-step="4"] .field input {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(77, 168, 255, 0.45) !important;
+  padding: 14px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(77,168,255,0.15) !important;
+  transition: all 0.25s ease !important;
+}
+
+.form-step[data-step="4"] .field input:focus {
+  border-color: rgba(0, 122, 255, 0.9) !important;
+  box-shadow: 0 0 12px rgba(0,122,255,0.45) !important;
+  background: #fff !important;
+}
+
+
+.form-step[data-step="4"] .profile-title {
+    color: #2a8cff;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(42, 140, 255, 0.5);
+}
+
+/* Step 5 upload box — increase height */
+.form-step[data-step="5"] .upload-area {
+    height: 350px;       /* Adjust to any size you like */
+    padding: 30px;
+    border: 2px dashed #b5cfff;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-step[data-step="5"] .upload-area:hover {
+    border-color: #2a8cff;
+    box-shadow: 0 0 12px rgba(42, 140, 255, 0.3);
+    transition: 0.2s ease-in-out;
+}
+
+/* ===== Replace 3 cards with single continue card (Step 1) ===== */
+
+.continue-wrap {
+  display:flex;
+  justify-content:center;
+  margin-top: 8px;
+}
+
+.continue-card {
+  background: linear-gradient(90deg,#4ea3ff,#1e64ff);
+  color: #fff;
+  padding: 22px 32px;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(30,100,255,0.18);
+  min-width: 360px;
+  max-width: 680px;
+  text-align:center;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  outline: none;
+  user-select: none;
+}
+
+.continue-card:hover,
+.continue-card:focus {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 70px rgba(30,100,255,0.28);
+}
+
+.continue-text {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: .2px;
+}
+
+.continue-sub {
+  font-size: 13px;
+  opacity: .9;
+  margin-top: 6px;
+}
+
+/* Hide the bottom global Next button visually (you still keep it in HTML) */
+.form-step[data-step="1"] ~ .form-actions .btn-next,
+.form-step[data-step="1"].active ~ .form-actions .btn-next {
+  display: none !important;
+}
+
+/* If you truly want to hide the whole .form-actions on step 1, use this instead:
+.form-step[data-step="1"] ~ .form-actions { display:none !important; }
+*/
+
+
+
+/* ---------- Template selection & preview styles ---------- */
+
+.template-select-grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:20px;
+  margin-top:18px;
+}
+
+.template-card {
+  background:#141416;
+  color:#f5f7fb;
+  padding:14px;
+  border-radius:12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.template-card .template-img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.template-card h3 { margin:0; font-size:16px; color:#fff; }
+.template-card p { color:#cfd6e4; font-size:13px; margin:0 0 8px 0; }
+
+.template-btn { 
+  margin-top:auto;
+  border:none;
+  padding:10px 12px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.select-btn {
+  background: linear-gradient(90deg,#a020f0,#8b00dd);
+  color:#fff;
+  margin-bottom:6px;
+}
+.preview-btn {
+  background:transparent;
+  color:#a8b4c8;
+  border:1px solid rgba(168,180,200,0.12);
+}
+
+/* modal */
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,0.6);
+  z-index:1200;
+  padding:20px;
+}
+
+.modal-box {
+  background:#fff;
+  color:#111;
+  width:100%;
+  max-width:980px;
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 30px 80px rgba(2,6,23,0.5);
+  position:relative;
+}
+
+.modal-close {
+  position:absolute; right:12px; top:12px;
+  background:transparent; border:none; font-size:20px; cursor:pointer;
+}
+
+.preview-box .preview-actions { display:flex; justify-content:flex-end; margin-top:12px; }
+
+/* Template preview content small helpers */
+.template-preview {
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+}
+.tp-left { flex:1; }
+.tp-right { width:320px; }
+
+/* Responsive */
+@media (max-width:900px){
+  .template-select-grid { grid-template-columns: 1fr; }
+  .tp-right { width:220px; }
+}
+
+/* ===== Place global form-actions inside active step ===== */
+
+/* Ensure form-step can position children absolutely */
+
+
+/* Slight visual tweak so the actions don't stretch the card */
+.form-step .form-actions .btn {
+  min-width: 92px;
+}
+
+/* For smaller screens, pin center-bottom */
+@media (max-width: 720px) {
+  .form-step .form-actions {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 16px;
+  }
+}
+
+.bottom-actions {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto 60px auto;
+    background: #fff;
+    padding: 18px 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.prev-btn, .next-btn {
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+.next-btn {
+    background: #2a8cff;
+    color: #fff;
+}
+.prev-btn {
+    background: #e6e6e6;
+    color: #333;
+}
+
+
+/* Template card container */
+.template-options {
+    display: flex;
+    justify-content: space-between;   /* equal spacing left & right */
+    align-items: flex-start;
+    gap: 20px;                         /* spacing between cards */
+    max-width: 900px;                  /* controls total row width */
+    margin: 0 auto;                    /* centers whole group */
+    padding: 20px 10px;
+}
+
+/* Template cards */
+.template-card {
+    width: 260px;              /* fixed, consistent width */
+    background: #121212;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.template-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Template preview image */
+.template-preview {
+    height: 160px;
+    border-radius: 10px;
+    background: #1f1f1f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+.template-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.template-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: #1e1e1e;
+}
+
+
+
+/* Background video for portfolio page */
+.video-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 0 !important;   /* 🔥 VERY IMPORTANT */
+    pointer-events: none !important; /* 🔥 Allows clicking THROUGH video */
+}
+
+#portfolioVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;   /* 🔹 Soft background */
+    filter: blur(2px);
+}

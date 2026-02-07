@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — My Portfolio</title>
+  <link rel="stylesheet" href="theme.css">
+  <!-- Small page-specific styles (kept minimal) -->
+  <style>
+    .field {
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .field-row {
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .help {
+      font-size:13px;color:var(--muted);
+    }
+    .error {
+      color:#ff7b7b;
+      font-size:13px;
+      display:none;
+    }
+    .show-pass {
+      background:transparent;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:6px;
+    }
+    .toast {
+      position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:#0b0b0b;border:1px solid rgba(255,255,255,0.04);
+      padding:10px 16px;border-radius:10px;color:var(--muted);box-shadow:0 10px 30px rgba(0,0,0,0.6);display:none;z-index:200;
+    }
+    .auth-footer { margin-top:12px; text-align:center; color:var(--muted); font-size:13px }
+  </style>
+</head>
+<body class="login-page">
+  <!-- Background Video -->
+<div class="video-background">
+  <video autoplay muted loop playsinline>
+    <source src="video/login.mp4" type="video/mp4">
+  </video>
+</div>
+    <header class="site-topbar">
+        <a href="index.html" class="logo">My Portfolio</a>
+    </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card" id="auth-card" aria-live="polite">
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="tab active" role="tab" aria-selected="true">Login</button>
+        <button id="tab-signup" class="tab" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="form-login" class="form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" placeholder="you@example.com" required autocomplete="username">
+          <div id="login-email-error" class="error">Please enter a valid email.</div>
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="field-row">
+            <input id="login-password" type="password" placeholder="Password" required autocomplete="current-password" style="flex:1;">
+            <button type="button" class="show-pass" id="toggle-login-pass" aria-label="Show password">👁</button>
+          </div>
+          <div id="login-password-error" class="error">Password is required.</div>
+        </div>
+
+        <div class="form-row" style="justify-content:space-between;align-items:center;">
+          <label class="checkbox"><input id="remember" type="checkbox"> Remember me</label>
+          <a href="#" class="help">Forgot?</a>
+        </div>
+
+        <button id="login-submit" class="primary" type="submit">Login</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="form-signup" class="form hidden" novalidate>
+        <div class="field">
+          <label for="signup-name">Full name</label>
+          <input id="signup-name" type="text" placeholder="Your full name" required autocomplete="name">
+          <div id="signup-name-error" class="error">Please enter your name.</div>
+        </div>
+
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" type="email" placeholder="you@example.com" required autocomplete="email">
+          <div id="signup-email-error" class="error">Please enter a valid email.</div>
+        </div>
+
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <div class="field-row">
+            <input id="signup-password" type="password" placeholder="Create a password" required autocomplete="new-password" style="flex:1;">
+            <button type="button" class="show-pass" id="toggle-signup-pass" aria-label="Show password">👁</button>
+          </div>
+          <div id="signup-password-error" class="error">Password must be at least 6 characters.</div>
+        </div>
+
+        <button id="signup-submit" class="primary" type="submit">Create Account</button>
+      </form>
+
+      <div class="auth-footer">By continuing you agree to our <a href="#">Terms</a> &amp; <a href="#">Privacy</a>.</div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    
+  </main>
+  
+  <script src="login.js"></script>
+</body>
+</html>

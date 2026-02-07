@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — My Portfolio</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+  <header class="site-topbar">
+    <div class="logo animated-logo"><a href="index.html">ShowCaseX</a></div>
+    <nav>
+      <div class="logo animated-logo">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hero-wrap">
+    <div class="video-bg">
+        <video autoplay muted loop playsinline id="bg-video">
+          <source src="video/portfolio.mp4" type="video/mp4">
+        </video>
+      </div>
+    <div class="hero-content container">
+      <h1><span class="hero-name">A Student</span>'s Projects</h1>
+      <p class="hero-sub">Selected projects and achievements. Hover cards to see the soft 3D lift.</p>
+    </div>
+
+    <!-- floating shapes (Portfolio has floats) -->
+    <div class="float-shape s1" aria-hidden="true"></div>
+    <div class="float-shape s2" aria-hidden="true"></div>
+    <div class="float-shape s3" aria-hidden="true"></div>
+  </main>
+
+  <section class="section">
+    <div class="container cards cols-3">
+      <article class="card"><h3>Project A</h3><p class="small">Short description of Project A — what you built and tech used.</p></article>
+      <article class="card"><h3>Project B</h3><p class="small">Short description of Project B — highlight outcome and skills.</p></article>
+      <article class="card"><h3>Project C</h3><p class="small">Short description of Project C — link to code or demo.</p></article>
+
+      <article class="card"><h3>Project D</h3><p class="small">Another project card — add images or links as needed.</p></article>
+      <article class="card"><h3>Project E</h3><p class="small">More project details — small and editable.</p></article>
+      <article class="card"><h3>Project F</h3><p class="small">Describe the challenge and what you learned.</p></article>
+    </div>
+  </section>
+
+  <footer class="site-footer"><div class="container"></div></footer>
+
+<script>
+/* set hero name & floating shapes (same logic as home) */
+(function(){
+  const nameKey='portfolio_user_name';
+  const emailKey='portfolio_user_email';
+  const stored = localStorage.getItem(nameKey);
+  const heroName = document.querySelector('.hero-name');
+  if(heroName){
+    if(stored && stored.trim()) heroName.textContent = stored;
+    else {
+      const em = localStorage.getItem(emailKey);
+      heroName.textContent = em ? em.split('@')[0] : 'A Student';
+    }
+  }
+
+  const wrap = document.querySelector('.hero-wrap');
+  const shapes = document.querySelectorAll('.float-shape');
+  if(wrap && shapes.length){
+    wrap.addEventListener('mousemove', e=>{
+      const rect = wrap.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+      const dx = (e.clientX - cx) / rect.width;
+      const dy = (e.clientY - cy) / rect.height;
+      shapes.forEach((el,i)=>{
+        const depth = (i+1)*6;
+        el.style.transform = `translate3d(${dx*depth}px, ${dy*depth}px, 0) rotate(${dx*depth}deg)`;
+      });
+    });
+    wrap.addEventListener('mouseleave', ()=> shapes.forEach(el=> el.style.transform=''));
+  }
+})();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Read saved form data
+    const saved = localStorage.getItem("portfolio_submission");
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    // ====== INSERT USER NAME IN HERO SECTION ======
+    const heroName = document.querySelector(".hero-name");
+    if (heroName && data.name) {
+        heroName.textContent = data.name;
+    }
+
+    // ====== REPLACE PROJECT AREA WITH USER PROJECT ======
+    const projectsContainer = document.querySelector(".container.cards.cols-3");
+
+    if (projectsContainer) {
+        projectsContainer.innerHTML = `
+            <article class="card">
+                <h3>${data.template || "My Portfolio Project"}</h3>
+                <p class="small">Created by ${data.name || "-"}</p>
+                <p class="small"><strong>Email:</strong> ${data.email || "-"}</p>
+                <p class="small"><strong>Skills:</strong> ${(data.skills || []).join(", ") || "-"}</p>
+            </article>
+        `;
+    }
+
+    // ====== AUTO SCROLL TO PROJECT SECTION ======
+    const projectSection = document.querySelector("#projects");
+    if (projectSection) {
+        projectSection.scrollIntoView({ behavior: "smooth" });
+    }
+});
+</script>
+
+</body>
+</html>

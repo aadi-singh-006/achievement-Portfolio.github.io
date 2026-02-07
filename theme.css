@@ -1,0 +1,440 @@
+/* theme.css — shared across site (Blue Accent, D1 floating on Home+Portfolio) */
+/* Center logo only on login page */
+body.login-page .site-topbar {
+  justify-content: center !important;
+}
+
+body.login-page .logo {
+  margin: 0 auto !important;
+  text-align: center;
+  font-size: 50px;
+  
+}
+body.login-page .site-topbar {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding-top: 30px;
+}
+:root{
+  --bg:#0f0f0f;
+  --card:#161616;
+  --muted:#9aa3ad;
+  --accent:#4da8ff;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  --maxw:1100px;
+}
+
+.site-topbar .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#070707,#0f0f0f);color:#fff;-webkit-font-smoothing:antialiased}
+
+/* Topbar / Navbar (shared) */
+.site-topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 26px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(0,0,0,0.22);
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.site-topbar .logo { font-weight:700; color:var(--accent); text-decoration:none }
+.site-topbar nav a { color:var(--muted); margin-left:16px; text-decoration:none }
+.site-topbar nav a:hover { color:#fff }
+
+/* Utility container */
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* Buttons */
+.btn{
+  display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;
+  background:linear-gradient(180deg,var(--accent),#1ea7ff);color:#001;box-shadow:0 10px 30px rgba(77,168,255,0.12);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.btn:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(77,168,255,0.16)}
+
+/* HERO (shared style) */
+.hero-wrap{
+  position:relative; overflow:hidden; padding:90px 20px; display:flex; align-items:center; justify-content:center; min-height:56vh;
+}
+.hero-content{ text-align:center; z-index:10; transform:translateZ(0); transition: transform .4s cubic-bezier(.2,.9,.3,1) }
+.hero-content h1{ margin:0; font-size:44px; letter-spacing:-0.02em; text-shadow:0 6px 18px rgba(0,0,0,0.6) }
+.hero-name{ color:var(--accent); display:inline-block; transition: transform .25s ease }
+.hero-sub{ margin-top:12px; color:var(--muted); max-width:760px; margin-left:auto; margin-right:auto; font-size:18px }
+
+/* Floating decorative shapes (only visible on pages that include them) */
+.float-shape{
+  position:absolute; border-radius:28px; filter:blur(18px); opacity:.12; transition:transform .12s linear; pointer-events:none; transform:translate3d(0,0,0);
+}
+.float-shape.s1{ right:-60px; top:10%; width:220px; height:220px; background:linear-gradient(45deg,#3dd0ff,#4da8ff) }
+.float-shape.s2{ left:-100px; bottom:5%; width:320px; height:320px; border-radius:36px; background:linear-gradient(45deg,#7a6cff,#4da8ff); opacity:.08 }
+.float-shape.s3{ left:20%; top:-40px; width:180px; height:180px; background:linear-gradient(45deg,#00f5a0,#4da8ff); opacity:.06 }
+
+/* Sections & cards */
+.section{ padding:48px 0 }
+.about .container p{ color:var(--muted); max-width:780px; margin:0 auto; font-size:16px; line-height:1.6 }
+
+.cards{ display:grid; gap:20px }
+.cards.cols-3{ grid-template-columns: repeat(3,1fr) }
+.cards.cols-2{ grid-template-columns: repeat(2,1fr) }
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass);
+  padding:20px; border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6);
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+}
+.card:hover{ transform:translateY(-12px) rotateX(3deg); box-shadow:0 28px 60px rgba(2,6,23,0.6) }
+
+/* Footer */
+.site-footer{ text-align:center; padding:30px 0; color:var(--muted); border-top:1px solid rgba(255,255,255,0.03) }
+
+/* Login/Auth styles (kept clean) */
+.auth-wrapper{ display:flex; justify-content:center; padding:60px 20px }
+.auth-card {
+  width: 100%;
+  max-width: 520px; /* increased from 420px */
+  background: var(--card);
+  padding: 32px; /* increased padding */
+  border-radius: 16px; /* slightly bigger radius */
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.6);
+}
+.tabs{ display:flex; margin-bottom:14px; gap:6px }
+.tab{ flex:1;padding:10px;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;border:none }
+.tab.active{ background:linear-gradient(180deg, rgba(77,168,255,0.12), rgba(77,168,255,0.06)); color:var(--accent); font-weight:600 }
+.form{ display:flex; flex-direction:column; gap:10px }
+.form.hidden{ display:none }
+input, textarea {
+  background:#0b0b0b;
+  border:1px solid rgba(255,255,255,0.07);
+  padding:14px 12px; /* bigger input fields */
+  font-size:16px; /* larger text */
+  border-radius:10px;
+  color:#fff;
+}
+button.primary {
+  padding:14px;
+  font-size:16px;
+  border-radius:10px;
+}
+
+/* small text */
+.small{ color:var(--muted); font-size:13px; text-align:center; margin-top:12px }
+
+/* Responsive */
+@media (max-width:980px){ .cards.cols-3{ grid-template-columns:repeat(2,1fr) } .hero-content h1{ font-size:36px } }
+@media (max-width:640px){ .cards.cols-3, .cards.cols-2{ grid-template-columns:1fr } .hero-wrap{ padding:70px 16px; min-height:48vh } .float-shape{ display:none } }
+
+label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---------- PRO Login UI (Paste at end of theme.css OR replace old auth styles) ---------- */
+
+/* pro auth card */
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 70px 20px;
+  min-height: 72vh;
+  align-items: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 640px;               /* larger card */
+  padding: 36px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 30px 80px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+  transform-origin: center;
+  transition: transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+  backdrop-filter: blur(8px);
+}
+
+/* entrance */
+.auth-card.is-ready {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.auth-card:not(.is-ready){
+  transform: translateY(18px) scale(.995);
+  opacity: 0;
+}
+
+/* subtle lift on hover */
+.auth-card:hover {
+  transform: translateY(-6px) scale(1.005);
+  box-shadow: 0 40px 120px rgba(2,6,23,0.75);
+}
+
+/* tabs - animated underline */
+.tabs {
+  display:flex;
+  gap:8px;
+  position:relative;
+  margin-bottom:18px;
+}
+.tab {
+  flex:1;
+  padding:10px 14px;
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  border-radius:10px;
+  position:relative;
+  font-weight:600;
+  transition: color .18s ease;
+}
+.tab.active { color:var(--accent); }
+.tab::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) scaleX(0);
+  bottom:-6px;
+  height:4px;
+  width:56%;
+  background:linear-gradient(90deg,var(--accent), #1ea7ff);
+  border-radius:4px;
+  transition: transform .28s cubic-bezier(.2,.9,.3,1);
+  transform-origin:center;
+}
+.tab.active::after { transform: translateX(-50%) scaleX(1); }
+
+/* form controls - larger, nicer */
+.form { display:flex; flex-direction:column; gap:14px }
+.field label { font-size:15px; font-weight:600; color:#e6eef8; margin-bottom:6px; }
+input, textarea {
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding:14px 14px;
+  font-size:16px;
+  border-radius:10px;
+  color: #fff;
+  outline: none;
+  transition: box-shadow .14s ease, border-color .14s ease, transform .14s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+}
+input::placeholder { color: rgba(255,255,255,0.22); }
+
+/* focus glow */
+input:focus, textarea:focus {
+  border-color: rgba(77,168,255,0.95);
+  box-shadow: 0 6px 30px rgba(77,168,255,0.08), 0 0 0 6px rgba(77,168,255,0.04);
+  transform: translateY(-1px);
+}
+
+/* password toggle button in-row */
+.field-row { display:flex; gap:8px; align-items:center; }
+
+/* primary button */
+button.primary, button.btn.primary {
+  padding:14px 16px;
+  font-size:16px;
+  border-radius:12px;
+  background: linear-gradient(180deg,var(--accent), #1ea7ff);
+  color:#001;
+  border: none;
+  cursor: pointer;
+  font-weight:800;
+  box-shadow: 0 14px 40px rgba(77,168,255,0.12);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+button.primary:hover { transform: translateY(-6px); box-shadow: 0 28px 70px rgba(77,168,255,0.18); }
+
+/* smaller UI helpers */
+.help { font-size:13px; color:var(--muted) }
+.error { color:#ff8b8b; font-size:13px; display:none }
+
+/* small responsive */
+@media (max-width:720px){
+  .auth-card { padding:22px; max-width:92%; }
+  .hero-wrap { padding:48px 12px; }
+}
+
+.auth-card:focus-within {
+  box-shadow: 0 44px 120px rgba(77,168,255,0.14), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* ---------- LIVE ANIMATED BACKGROUND (FRAMER STYLE) ---------- */
+
+.live-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.blob {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle at 30% 30%, rgba(48,147,255,0.55), rgba(20,40,80,0.35), rgba(0,0,0,0));
+  filter: blur(80px);
+  animation: blobMove 18s infinite ease-in-out;
+  border-radius: 50%;
+}
+
+.blob2 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle at 70% 70%, rgba(60,175,255,0.55), rgba(20,40,80,0.35), rgba(0,0,0,0));
+  filter: blur(100px);
+  animation: blobMove2 22s infinite ease-in-out;
+  border-radius: 50%;
+}
+
+@keyframes blobMove {
+  0%   { transform: translate(-10%, -10%) scale(1); }
+  33%  { transform: translate(20%, 10%) scale(1.2); }
+  66%  { transform: translate(-10%, 20%) scale(0.95); }
+  100% { transform: translate(-10%, -10%) scale(1); }
+}
+
+@keyframes blobMove2 {
+  0%   { transform: translate(60%, 20%) scale(1); }
+  33%  { transform: translate(40%, -10%) scale(1.15); }
+  66%  { transform: translate(70%, 30%) scale(0.9); }
+  100% { transform: translate(60%, 20%) scale(1); }
+}
+
+
+/* Glow + Gradient + Hover Animation for Portfolio Title */
+.animated-logo {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+    -webkit-background-clip: text;
+    color: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s ease;
+    text-shadow: 0 0 18px rgba(59, 130, 246, 0.4);
+}
+
+/* Soft floating animation */
+@keyframes floatTitle {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+}
+
+.animated-logo:hover {
+    animation: floatTitle 1.6s ease-in-out infinite;
+    text-shadow:
+        0 0 15px rgba(59, 130, 246, 0.9),
+        0 0 25px rgba(59, 130, 246, 0.8),
+        0 0 35px rgba(59, 130, 246, 0.6);
+    letter-spacing: 1px;
+    transform: scale(1.03);
+}
+
+/* Optional subtle underline reveal */
+.animated-logo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 3px;
+    background: #3b82f6;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.animated-logo:hover::after {
+    width: 100%;
+}
+
+/* Make anchor inside animated-logo inherit gradient + color */
+.animated-logo a {
+    color: inherit !important;
+    text-decoration: none;
+    background: inherit;
+    -webkit-background-clip: text;
+}
+
+
+
+.about-section {
+    max-width: 800px; /* keeps text clean */
+    margin: 0 auto;   /* centers the container */
+    text-align: left; /* keeps heading + paragraph aligned */
+    padding: 2rem 1rem;
+}
+
+.about-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    text-align: left; /* ensure heading aligns with paragraph */
+}
+
+.about-section p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #ccc;
+    margin-left: 0;   /* removes extra indentation */
+}
+
+
+
+
+
+
+
+/* Reduce background video size */
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 60vh;   /* 🔹 Reduce video height (change value as needed) */
+    overflow: hidden;
+    z-index: 0;
+}
+
+#bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;   /* adjust brightness */
+}
+
+/* LOGIN PAGE VIDEO BACKGROUND */
+.login-page .video-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0; /* IMPORTANT: keeps video behind form */
+}
+
+.login-page .video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;   /* Adjust video visibility */
+  filter: blur(2px); /* Optional: softer effect */
+}
